@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mubashir Asaad portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a full-stack engineer and solution architect who builds AI-integrated SaaS and enterprise systems. Dark one-page site with a hero, about section with stats, expertise groups, featured projects, career timeline and contact links. Similar to a developer portfolio or personal resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0f0e;--bg2:#101816;--card:#131d1b;--line:#21302d;--ink:#e9f2ef;--mut:#9db0ab;--acc:#3ee6b0;--acc2:#1b7f63}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.5vw,46px);margin-bottom:28px}
+a{color:inherit}
+.lucide{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--mut);background:var(--card)}
+.anim .rv{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.anim .rv.l{transform:translateX(-40px)}.anim .rv.r{transform:translateX(40px)}.anim .rv.z{transform:scale(.92)}
+.anim .rv.on{opacity:1;transform:none}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes glow{50%{box-shadow:0 30px 90px -20px #3ee6b088}}
+@keyframes drift{to{transform:translateY(-50%) translateX(-6vw)}}
+@media(hover:hover){
+.btn,.cta{position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn::after,.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff55 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease}
+.btn:hover,.cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px #3ee6b0aa}
+.btn:hover::after,.cta:hover::after{transform:translateX(120%)}
+.btn:not(.p):hover{border-color:var(--acc);color:var(--acc)}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.links a:hover::after{transform:scaleX(1)}
+.logo b{display:inline-block;transition:transform .3s ease}.logo:hover b{transform:scale(1.8) translateY(-2px)}
+.pill{transition:border-color .2s,color .2s,background .2s,transform .2s}
+.pill:hover{border-color:var(--acc);color:var(--acc);background:#12352c;transform:translateY(-2px)}
+.exc{position:relative;overflow:hidden}
+.exc::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#3ee6b022,transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.exc:hover::before{opacity:1}
+.exc:hover h3{color:var(--acc)}.exc h3{transition:color .2s}
+.pc .art svg{transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s}
+.pc:hover .art svg{transform:scale(1.08);filter:brightness(1.2)}
+.pc:hover{box-shadow:0 20px 50px -20px #3ee6b066;border-color:var(--acc)!important}
+.pc h3{transition:color .2s}.pc:hover h3{color:var(--acc)}
+.stat:hover{box-shadow:0 0 0 1px var(--acc),0 14px 40px -16px #3ee6b088}
+.stat b{transition:text-shadow .3s}.stat:hover b{text-shadow:0 0 24px #3ee6b0aa}
+.ti{transition:background .25s,padding .25s;border-radius:14px}
+.ti:hover{background:var(--card);padding-inline:18px}
+.ti h3{transition:color .2s}.ti:hover h3{color:var(--acc)}
+.cl a::after{content:"→";color:var(--acc);margin-left:10px;transition:transform .25s}
+.cl a span{margin-left:auto}
+.cl a{transition:border-color .2s,transform .2s,background .2s}
+.cl a:hover{transform:translateX(6px);background:#12352c}
+.cl a:hover::after{transform:translateX(4px)}
+.portrait{transition:transform .2s ease-out}
+.badge{transition:border-color .2s}.portrait:hover .badge{border-color:var(--acc)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('anim')</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(10,15,14,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);max-width:none}
+.logo{font:800 20px Sora,sans-serif;text-decoration:none}.logo b{color:var(--acc)}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.links a{padding:10px 14px;border-radius:99px;text-decoration:none;font-size:14px;color:var(--mut);white-space:nowrap}
+.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--card)}
+.cta{padding:10px 16px;border-radius:99px;background:var(--acc);color:#04120d;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+@media(max-width:720px){.links{display:none}.cta{margin-left:auto}}
+</style>
+<nav><div class="wrap">
+<a class="logo" href="#home">MA<b>.</b></a>
+<div class="links"><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+<a class="cta" href="https://www.upwork.com/freelancers/~015e2fd911833869f3" rel="noopener"><i data-lucide="briefcase"></i> Hire on Upwork</a>
+</div></nav>
+
+<style>
+.more{display:inline-flex;align-items:center;gap:6px;color:var(--acc);font-weight:600;font-size:14px;text-decoration:none;padding-top:6px}
+.more .lucide{transition:transform .25s}.more:hover .lucide{transform:translateX(4px)}
+.tl2{text-decoration:none}.tl2:hover{color:var(--acc)}
+body.dm>header,body.dm>section:not(#detail){display:none}
+#detail[hidden]{display:none}
+#detail{min-height:80vh;background:radial-gradient(60% 50% at 80% 0%,#123a30,var(--bg) 70%)}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600;margin-bottom:28px}
+.back:hover{border-color:var(--acc);color:var(--acc)}
+.dk{color:var(--acc);font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+#detail h1{font-size:clamp(34px,5vw,58px);margin-bottom:14px}
+.dsum{color:var(--mut);font-size:18px;max-width:70ch;margin:0 0 28px}
+.dhero{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#fff;margin-bottom:36px}
+.dhero img{display:block;width:100%;max-height:560px;object-fit:contain}
+.dhero.dark{background:var(--card)}.dhero svg{display:block;width:100%;height:auto}
+.dhero .art.gal{aspect-ratio:16/8.4;position:relative}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
+.dbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:20px}
+.dbox h2{font-size:22px;margin:0 0 12px;display:flex;align-items:center;gap:10px}.dbox h2 .lucide{color:var(--acc)}
+.dbox p{margin:0;color:var(--mut);font-size:17px}
+.dbox ul{margin:0;padding-left:20px;color:var(--mut);font-size:16px}.dbox li{margin:6px 0}.dbox li::marker{color:var(--acc)}
+.feat{display:grid;gap:10px}.feat div{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#12352c;font-weight:600}
+.feat .lucide{color:var(--acc)}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:20px}
+.pn a{display:block;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-decoration:none}
+.pn a:hover{border-color:var(--acc)}.pn span{display:block;color:var(--mut);font-size:13px}.pn b{font:700 18px Sora,sans-serif}
+.pn a:last-child{text-align:right}
+@media(max-width:820px){.dgrid,.pn{grid-template-columns:1fr}}
+</style>
+<section id="detail" class="band" hidden><div class="wrap" id="dw"></div></section>
+
+<style>
+#home{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 75% 40%,#123a30 0%,var(--bg) 70%)}
+#home .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;min-height:min(78vh,720px)}
+.big{position:absolute;right:-2vw;top:50%;transform:translateY(-50%);font:800 clamp(90px,17vw,240px) Sora,sans-serif;color:transparent;-webkit-text-stroke:1px #1c3a33;pointer-events:none;letter-spacing:-.02em}
+.hs2 .pill{font-size:13px;padding:5px 11px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tags .pill b{color:var(--acc)}
+.hi{font-size:clamp(20px,2.4vw,26px);color:var(--mut);font-weight:500;margin-bottom:6px}
+h1{font-size:clamp(40px,6vw,72px);letter-spacing:-.02em}
+.role{font:700 clamp(18px,2vw,22px) Sora,sans-serif;color:var(--acc);margin:14px 0 18px}
+.lead{max-width:56ch;color:var(--mut);font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600}
+.btn.p{background:var(--acc);color:#04120d;border-color:var(--acc)}
+.btn:focus-visible,.cta:focus-visible,.links a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+.portrait{position:relative;aspect-ratio:4/5;max-width:440px;width:100%;margin-left:auto;border-radius:28px;background:linear-gradient(160deg,#173a31,#0c1513);border:1px solid #24443b;display:grid;place-items:center;overflow:hidden;box-shadow:0 30px 80px -30px #3ee6b055}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+
+.mono{font:800 clamp(90px,14vw,160px) Sora,sans-serif;color:#2c6b59}
+.ph{position:absolute;bottom:14px;left:14px;right:14px;font-size:13px;color:var(--mut);text-align:center}
+.badge{z-index:2;position:absolute;right:-6px;bottom:18%;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font:700 15px Sora,sans-serif;text-align:right}
+.badge span{display:block;color:var(--acc);font-size:24px}
+.anim .big{animation:drift 18s ease-in-out infinite alternate}
+.anim .portrait{animation:glow 5s ease-in-out infinite}
+.anim .badge{animation:float 4s ease-in-out infinite}
+.exc,.pc,.stat{transition:transform .25s ease,border-color .25s ease}
+.exc:hover,.pc:hover,.stat:hover{transform:translateY(-4px);border-color:#2f6b5a}
+@media(max-width:820px){#home .wrap{grid-template-columns:1fr}.portrait{margin:0 auto;max-width:340px}.big{display:none}.badge{right:8px}}
+</style>
+<header id="home" class="band">
+<div class="big">PORTFOLIO</div>
+<div class="wrap">
+<div>
+<div class="tags"><span class="pill"><i data-lucide="award"></i><b>9+</b> years building software</span><span class="pill"><i data-lucide="globe"></i>Clients in the US, Europe and GCC</span></div>
+<p class="hi">Hi, I'm</p>
+<h1>Mubashir Asaad</h1>
+<p class="role"><i data-lucide="sparkles"></i> Solution Architect · Full-Stack &amp; AI Engineer</p>
+<p class="lead">I design and build production systems: AI document pipelines, enterprise finance platforms, analytics dashboards and SaaS products. I take work from architecture through to delivery and support.</p>
+<div class="btns"><a class="btn p" href="#projects"><i data-lucide="layout-grid"></i>See my work</a><a class="btn" href="https://www.upwork.com/freelancers/~015e2fd911833869f3" rel="noopener"><i data-lucide="briefcase"></i>Hire me on Upwork</a></div>
+<div class="stack hs2"><span class="pill">React.js</span><span class="pill">Next.js</span><span class="pill">TypeScript</span><span class="pill">Angular</span><span class="pill">Node.js</span><span class="pill">NestJS</span><span class="pill">Python</span><span class="pill">FastAPI</span><span class="pill">JavaScript</span><span class="pill">AI Integration</span><span class="pill">Agentic AI</span><span class="pill">AI Agents</span><span class="pill">LLM Integration</span><span class="pill">RAG Pipelines</span><span class="pill">OpenAI API</span><span class="pill">Claude AI</span><span class="pill">Gemini AI</span><span class="pill">REST API Development</span><span class="pill">Microservices Architecture</span><span class="pill">System Design</span><span class="pill">AWS</span><span class="pill">Docker</span><span class="pill">CI/CD</span><span class="pill">PostgreSQL</span><span class="pill">MongoDB</span></div>
+</div>
+<div class="portrait" id="portrait">
+<img src="mubashir.jpg" alt="Mubashir Asaad">
+</div>
+</div>
+</header>
+
+<style>
+#about{background:var(--bg2);border-block:1px solid var(--line)}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.ab p{color:var(--mut);font-size:17px;max-width:60ch}
+.ab p strong{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.stat b{display:block;font:800 clamp(34px,4vw,48px) Sora,sans-serif;color:var(--acc)}
+.stat span{color:var(--mut);font-size:15px}
+.stat{position:relative}.stat .si{position:absolute;top:20px;right:20px;width:26px;height:26px;color:var(--acc);opacity:.8}
+.quote{margin-top:24px;padding:18px 20px;border-left:3px solid var(--acc);background:var(--card);border-radius:0 14px 14px 0;font-style:italic;color:var(--ink)}
+@media(max-width:820px){.ab{grid-template-columns:1fr}}
+</style>
+<section id="about" class="band"><div class="wrap ab">
+<div>
+<h2>About me</h2>
+<p>I'm a software engineer with <strong>9+ years</strong> of experience. My work sits where complex business logic meets modern engineering: finance platforms that replace spreadsheets for hospital groups, AI pipelines that read and summarize medical claim documents, and reporting layers built on carefully tuned SQL.</p>
+<p>I've led teams, run sprints with clients directly, and taken products from a blank architecture diagram to live systems used every day.</p>
+<p class="quote"><i data-lucide="quote"></i> I care about systems that keep working after launch, not just demos that look good on day one.</p>
+</div>
+<div class="stats">
+<div class="stat"><i data-lucide="calendar-clock" class="si"></i><b>9+</b><span>years in software engineering</span></div>
+<div class="stat"><i data-lucide="rocket" class="si"></i><b>25+</b><span>projects delivered</span></div>
+<div class="stat"><i data-lucide="globe-2" class="si"></i><b>3</b><span>regions served: US, Europe, GCC</span></div>
+<div class="stat"><i data-lucide="layers" class="si"></i><b>15+</b><span>languages, frameworks and databases in production</span></div>
+</div>
+</div></section>
+
+<style>
+.ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.exc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.exc h3{font-size:20px;margin-bottom:6px}
+.ei{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#12352c;color:var(--acc);margin-bottom:16px;transition:transform .3s}.ei .lucide{width:24px;height:24px}.exc:hover .ei{transform:rotate(-8deg) scale(1.1)}
+.exc p{color:var(--mut);margin:0 0 16px;font-size:15px}
+.exc .stack .pill{color:var(--ink)}
+.exc.ai{background:linear-gradient(150deg,#12352c,var(--card) 70%);border-color:#2a5a4c}
+@media(max-width:720px){.ex{grid-template-columns:1fr}}
+</style>
+<section id="expertise" class="band"><div class="wrap">
+<h2>Expertise</h2>
+<div class="ex" id="ex"></div>
+</div></section>
+
+<style>
+#projects{background:var(--bg2);border-block:1px solid var(--line)}
+.pj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;grid-auto-flow:dense}
+.cap{display:block;color:var(--mut);font-size:13px;font-style:italic}.dcap{margin:-24px 0 32px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.pc .art{height:150px;position:relative;overflow:hidden}
+.pc .art svg{width:100%;height:100%;display:block}
+.pc .in{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pc .k{font-size:13px;color:var(--acc);font-weight:600}
+.pc h3{font-size:20px}
+.pc p{margin:0;color:var(--mut);font-size:15px}
+.pc .stack{margin-top:auto;padding-top:6px}
+.pc .stack .pill{font-size:12px;padding:4px 10px}
+.pc.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.pc.wide .in{justify-content:center;padding:28px}.pc.wide h3{font-size:26px}
+.pc.wide .art{height:190px}
+.pc .art.thb{height:auto;aspect-ratio:16/10;background:#0f1a18}.pc .art.thb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.pc:hover .art.thb img{transform:scale(1.05)}
+.pc .art.shot{background:#f4f7f6;height:auto;aspect-ratio:16/10;padding:12px}.pc.wide .art.shot{height:auto;aspect-ratio:16/8}
+.pc .art.shot img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .art.shot img{transform:scale(1.05)}
+.art.gal{position:relative;height:auto;aspect-ratio:16/10;background:#e9ecf8}
+.art.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;opacity:0;transition:opacity .8s ease,transform 6s ease}
+.art.gal img.on{opacity:1;transform:scale(1.04)}
+.dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2;background:#0a0f0e99;padding:6px 8px;border-radius:99px}
+.dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#ffffff66;cursor:pointer;transition:width .3s,background .3s}
+.dots button.on{width:22px;background:var(--acc)}
+.vl{color:var(--acc);font-weight:600;font-size:14px;text-decoration:none;padding-top:4px}.vl:hover{text-decoration:underline}
+@media(max-width:960px){.pj{grid-template-columns:repeat(2,minmax(0,1fr))}.pc.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.pc.wide .in{justify-content:center;padding:28px}.pc.wide h3{font-size:26px}}
+@media(max-width:760px){.pc.wide{grid-template-columns:1fr}}
+@media(max-width:620px){.pj{grid-template-columns:1fr}}
+</style>
+<section id="projects" class="band"><div class="wrap">
+<h2>Featured projects</h2>
+<div class="pj" id="pj"></div>
+</div></section>
+
+<style>
+.tl{display:grid;gap:0;position:relative;max-width:1100px}
+.ti{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.ti:last-child{border-bottom:0}
+.ti .d{color:var(--mut);font-size:14px;padding-top:4px}
+.ti h3{font-size:20px}.tic{color:var(--acc)}
+.ti .r{color:var(--acc);font-weight:600;margin:4px 0 8px}
+.ti p{margin:0;color:var(--mut)}
+.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.tb{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tb h4{margin:0 0 6px;font:600 15px Sora,sans-serif;color:var(--ink)}
+.tb ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
+.tb li{margin:3px 0}.tb li::marker{color:var(--acc)}
+.tt{margin-top:14px}.tt .pill{font-size:12px;padding:4px 10px}
+@media(max-width:720px){.tg{grid-template-columns:1fr}}
+@media(max-width:620px){.ti{grid-template-columns:1fr;gap:6px}}
+</style>
+<section id="experience" class="band"><div class="wrap">
+<h2>Experience</h2>
+<div class="tl" id="tl"></div>
+</div></section>
+
+<style>
+#contact{background:var(--bg);border-top:1px solid var(--line)}
+.hire{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center;padding:clamp(28px,5vw,56px);border-radius:28px;background:radial-gradient(80% 120% at 100% 0%,#17483b 0%,#0f1a18 55%);border:1px solid #2a5a4c;overflow:hidden}
+.hire::before{content:"";position:absolute;right:-120px;bottom:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#3ee6b033,transparent 70%);pointer-events:none}
+.hk{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 12px;border-radius:99px;background:#3ee6b01f;color:var(--acc);font-size:14px;font-weight:600}
+.hk .lucide{width:14px;height:14px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hire h2{margin:0 0 12px}
+.hs{color:var(--mut);font-size:17px;max-width:56ch;margin:0 0 24px}
+.hp{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.hp li{display:flex;gap:14px;align-items:flex-start}
+.hp .lucide{flex:none;width:40px;height:40px;padding:10px;border-radius:12px;background:#12352c;color:var(--acc)}
+.hp b{display:block;font-weight:600}.hp span{color:var(--mut);font-size:15px}
+.hr{position:relative;text-align:center}
+.hbtn{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;padding:0 28px;border-radius:20px;background:var(--acc);color:#04120d;text-decoration:none;font:700 clamp(19px,2vw,23px) Sora,sans-serif;box-shadow:0 20px 50px -18px #3ee6b0aa;transition:transform .2s,box-shadow .2s,background .2s}
+.hbtn .lucide{width:30px;height:30px;padding:5px;border-radius:10px;background:#04120d;color:var(--acc);transition:transform .25s}
+.hbtn:hover{transform:translateY(-3px);background:#5ff0c2;box-shadow:0 26px 60px -18px #3ee6b0cc}
+.hbtn:hover .lucide{transform:rotate(45deg)}
+.hbtn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hn{color:var(--mut);font-size:14px;margin:12px 0 0}
+@media(max-width:820px){.hire{grid-template-columns:1fr}}
+footer{padding:24px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px solid var(--line);text-align:center}
+@media(max-width:820px){.ct{grid-template-columns:1fr}}
+</style>
+<section id="contact" class="band"><div class="wrap">
+<div class="hire">
+<div class="hl">
+<p class="hk"><i data-lucide="circle-dot"></i> Available for new projects</p>
+<h2>Have a project in mind?</h2>
+<p class="hs">Web app, SaaS platform or an AI feature that has to work in production. Send me a message on Upwork with a few lines about it, and I'll reply with questions and a clear approach.</p>
+<ul class="hp">
+<li><i data-lucide="message-square"></i><span><b>Quick, clear replies</b>Questions first, then a plan you can follow</span></li>
+<li><i data-lucide="shield-check"></i><span><b>Paid through Upwork</b>Milestones and payments protected on the platform</span></li>
+<li><i data-lucide="clock"></i><span><b>Hourly or fixed price</b>Whichever suits your project</span></li>
+</ul>
+</div>
+<div class="hr">
+<a class="hbtn" href="https://www.upwork.com/freelancers/~015e2fd911833869f3" rel="noopener"><span>Hire me on Upwork</span><i data-lucide="arrow-up-right"></i></a>
+<p class="hn">Opens my Upwork profile</p>
+</div>
+</div>
+</div></section>
+<footer>© 2026 Mubashir Asaad · Solution Architect · Full-Stack &amp; AI Engineer</footer>
+
+<script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pills=a=>a.map(t=>`<span class="pill">${esc(t)}</span>`).join('');
+
+const ex=[
+ {i:'brain-circuit',t:'AI integration',ai:1,d:'LLM features and agents built for production, not prototypes.',s:['AI Integration','Agentic AI','AI Agents','LLM Integration','RAG Pipelines','OpenAI API','Claude AI','Gemini AI','Document processing','Azure Speech','Tesseract OCR']},
+ {i:'server',t:'Backend and APIs',d:'Services, business logic and integrations.',s:['Node.js','NestJS','Python','FastAPI','REST API Development','Microservices Architecture','Django','Laravel','Spring Boot','Stripe']},
+ {i:'monitor-smartphone',t:'Frontend',d:'Complex interfaces, dashboards and 3D.',s:['React.js','Next.js','TypeScript','JavaScript','Angular','Tailwind','PrimeNG','Three.js']},
+ {i:'database',t:'Cloud, data and architecture',d:'System design, deployment and the data underneath.',s:['System Design','AWS','Docker','CI/CD','PostgreSQL','MongoDB','MS SQL','MySQL','Stored procedures','AWS Cognito','API Gateway']}
+];
+document.getElementById('ex').innerHTML=ex.map(e=>`<div class="exc${e.ai?' ai':''}"><div class="ei"><i data-lucide="${e.i}"></i></div><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p><div class="stack">${pills(e.s)}</div></div>`).join('');
+
+/* simple generated artwork per project */
+const art=(kind,h)=>{
+ const A='#3ee6b0',B='#1b7f63',C='#2a5a4c';
+ const g={
+ docs:`<rect width="400" height="${h}" fill="#0f2621"/><g transform="translate(40,26)"><rect width="90" height="110" rx="8" fill="#183a32"/><rect x="14" y="18" width="60" height="6" rx="3" fill="${C}"/><rect x="14" y="32" width="50" height="6" rx="3" fill="${C}"/><rect x="14" y="46" width="62" height="6" rx="3" fill="${C}"/><rect x="14" y="60" width="40" height="6" rx="3" fill="${C}"/></g><path d="M150 85h70" stroke="${A}" stroke-width="3" stroke-dasharray="6 6"/><circle cx="245" cy="85" r="26" fill="none" stroke="${A}" stroke-width="3"/><circle cx="245" cy="85" r="9" fill="${A}"/><path d="M272 85h40" stroke="${A}" stroke-width="3"/><rect x="315" y="55" width="60" height="60" rx="10" fill="${B}"/><rect x="326" y="70" width="38" height="5" rx="2" fill="#bff5e3"/><rect x="326" y="82" width="28" height="5" rx="2" fill="#bff5e3"/><rect x="326" y="94" width="34" height="5" rx="2" fill="#bff5e3"/>`,
+ fin:`<rect width="400" height="${h}" fill="#0f2621"/><g fill="${C}">${[30,55,42,70,62,88,80,105].map((v,i)=>`<rect x="${40+i*42}" y="${h-20-v}" width="26" height="${v}" rx="4"/>`).join('')}</g><path d="M53 ${h-60} L95 ${h-85} L137 ${h-72} L179 ${h-100} L221 ${h-92} L263 ${h-118} L305 ${h-110} L347 ${h-140}" fill="none" stroke="${A}" stroke-width="3"/><circle cx="347" cy="${h-140}" r="6" fill="${A}"/>`,
+ dash:`<rect width="400" height="${h}" fill="#0f2621"/><rect x="30" y="22" width="160" height="${h-44}" rx="10" fill="#183a32"/><circle cx="110" cy="${h/2}" r="34" fill="none" stroke="${C}" stroke-width="14"/><circle cx="110" cy="${h/2}" r="34" fill="none" stroke="${A}" stroke-width="14" stroke-dasharray="140 220" transform="rotate(-90 110 ${h/2})"/><rect x="210" y="22" width="160" height="40" rx="10" fill="#183a32"/><rect x="222" y="36" width="90" height="10" rx="5" fill="${A}"/><rect x="210" y="72" width="160" height="${h-94}" rx="10" fill="#183a32"/><rect x="222" y="86" width="120" height="8" rx="4" fill="${C}"/><rect x="222" y="102" width="80" height="8" rx="4" fill="${C}"/>`,
+ pos:`<rect width="400" height="${h}" fill="#0f2621"/><rect x="60" y="20" width="200" height="${h-50}" rx="10" fill="#183a32"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${76+c*60}" y="${34+r*34}" width="50" height="26" rx="6" fill="${(r+c)%3?C:B}"/>`).join('')).join('')}<rect x="280" y="34" width="70" height="${h-64}" rx="8" fill="#e9f2ef"/><rect x="290" y="48" width="50" height="5" rx="2" fill="#6f8580"/><rect x="290" y="60" width="40" height="5" rx="2" fill="#6f8580"/><rect x="290" y="${h-50}" width="50" height="8" rx="3" fill="${A}"/>`,
+ edu:`<rect width="400" height="${h}" fill="#0f2621"/><rect x="40" y="24" width="210" height="${h-48}" rx="10" fill="#183a32"/><circle cx="110" cy="${h/2}" r="26" fill="${C}"/><circle cx="185" cy="${h/2}" r="26" fill="${B}"/><rect x="270" y="24" width="90" height="${h-48}" rx="10" fill="#183a32"/><path d="M315 50c-14 0-22 10-22 22 0 16 22 34 22 34s22-18 22-34c0-12-8-22-22-22z" fill="${A}"/><circle cx="315" cy="72" r="7" fill="#0f2621"/>`,
+ com:`<rect width="400" height="${h}" fill="#0f2621"/>${[0,1,2].map(i=>`<g transform="translate(40,${20+i*40})"><rect width="320" height="32" rx="8" fill="#183a32"/><path d="M14 20l6-8 6 8" fill="none" stroke="${i?C:A}" stroke-width="3"/><rect x="40" y="10" width="${180-i*40}" height="6" rx="3" fill="${C}"/><rect x="40" y="20" width="${110-i*20}" height="5" rx="2" fill="#24443b"/></g>`).join('')}`
+ };
+ return `<svg viewBox="0 0 400 ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g[kind]}</svg>`;
+};
+
+const pj=[
+ {w:1,a:'docs',imgs:['claimtech1.jpg','claimtech2.jpg'],k:'AI · US healthcare',t:'ClaimTECH AI claims pipeline',i:'file-scan',d:'Built the AI pipeline for ClaimTECH, a US medical claims resolution company. It reads claim forms and legal documentation and produces summaries for claims handlers. Also migrated the legacy PHP front end to Angular without taking the live system down, and secured the APIs on AWS.',s:['AI summarization','Angular','PHP','AWS Cognito','API Gateway','Docker']},
+ {a:'dash',imgs:['viz1.jpg','viz2.jpg'],cap:'Screens: the VizaLogix website and Service Suite. Mubashir built its reporting dashboards and data layer.',k:'Analytics · US SaaS',t:'VizaLogix reporting dashboards',i:'bar-chart-3',d:'Reporting data layers and dashboards for VizaLogix, a US analytics and remote-support platform for equipment dealers, backed by optimized SQL stored procedures.',s:['SQL','Stored procedures','Dashboards']},
+ {a:'fin',k:'Enterprise finance · UAE healthcare',t:'Costwise',imgs:['costwise2.jpg','costwise.jpg'],i:'landmark',d:'An enterprise cost management platform that replaced Excel for a healthcare group running 2,000+ hospital beds. Multiple finance modules with complex business logic, AG Grid for very large datasets, CSV upload and management, and AI features: assisted navigation and ask-the-data analysis.',s:['React','Vite','Tailwind','Redux','AG Grid','Docker','AI']},
+ {a:'edu',k:'Education · Germany & Switzerland',t:'Source Campus',imgs:['source1.jpg','source2.jpg'],i:'graduation-cap',d:'A tutoring marketplace connecting students and teachers from 100+ universities in Germany and Switzerland. Teachers post tutoring ads by subject; students book online sessions over built-in Zoom calls or meet in person via Google Maps, paying through Stripe.',s:['Angular','Node.js','Zoom SDK','Google Maps','Stripe']},
+ {a:'com',k:'Social media · Germany',t:'Zenial',img:'zenial.jpg',i:'users',d:'A German social news and discussion platform. Members post links, text, images and video into user-created communities covering news, science, gaming, sport and more, and the community votes content up or down. Includes community management and chat.',s:['Angular','Node.js','MySQL','Real-time chat'],u:'https://zenial.net/z/feed',ul:'zenial.net'},
+ {i:'bot',img:'duck.jpg',k:'AI agents · Consumer',t:'Disruptive Duck AI',d:'A platform of custom AI agents with long-term memory and multi-LLM integration, built for neurodivergent thinkers. Users run structured protocols in a personal cognitive workspace that reduces overwhelm.',s:['React','Radix UI','Node.js','OpenAI','Agno','Multi-LLM']},
+ {i:'book-open',img:'bkheights.jpg',k:'AI digitization · USA',t:'BK Heights',d:'An e-book reader for American history. OCR extracts text from scanned images, and machine learning recommends books from each reader\'s history.',s:['Angular','Node.js','Python','Tesseract','BigQuery','Elasticsearch']},
+ {i:'car',img:'qh.jpg',k:'Car rental · Lisbon, Portugal',t:'QH Rent A Car',d:'A full booking and fleet system for a Lisbon car rental company, with secure Stripe payments.',s:['Laravel','SCSS','Stripe'],u:'https://qhrentacar.com/',ul:'qhrentacar.com'},
+ {i:'megaphone',imgs:['ketone2.jpg','ketone.jpg'],k:'PR & communications',t:'Ketone Communications',d:'A fast, SEO-optimized company website with a structured product catalogue and an automatic PDF catalogue generator.',s:['React','NestJS','shadcn/ui'],u:'https://ketonecommunications.com/',ul:'ketonecommunications.com'},
+ {i:'star',img:'reviewspot.jpg',k:'Consumer business',t:'ReviewSpot',d:'A platform to discover, review and rate local businesses and professionals, with business listings and AI chatbots for engagement.',s:['Angular','Node.js','AI chatbot']},
+ {i:'heart-handshake',imgs:['shia2.jpg','shiaspouse.jpg'],k:'Matrimonial · Europe',t:'ShiaSpouse',d:'A secure, private matchmaking platform for a European community council, with profile ratings, events and video lectures.',s:['Angular','Yii'],u:'https://shiaspouse.org/',ul:'shiaspouse.org'},
+ {i:'rocket',imgs:['fr2.jpg','foundersradar.jpg'],k:'Business networking',t:'FoundersRadar',d:'A global repository of startup deals where investors discover startups, with social networking features and subscriptions.',s:['Laravel','Livewire']},
+ {i:'factory',imgs:['gtech2.jpg','gtech.jpg'],k:'Business automation · Pakistan',t:'G-Tech',d:'A management system for a chain of LPG plants across several cities: transactions, employees, expenses, dashboards, role-based access and reporting.',s:['Angular','Node.js','Reporting']},
+ {i:'paw-print',imgs:['mpc2.jpg'],k:'Pet care platform',t:'My Pet Credentials',d:'A pet health platform for vets, groomers, shelters and pet owners. I built its e-commerce module from scratch, with Stripe payments and Signaturely e-signatures.',s:['Laravel','PHP','MySQL','Bootstrap','Stripe','Signaturely']}
+];
+const det={
+ 'ClaimTECH AI claims pipeline':{sl:'claimtech',o:'Help claims handlers at a US medical claims resolution company work through claim forms and legal documentation faster, while modernizing an ageing PHP platform without downtime.',b:['Built an AI document-processing pipeline that reads medical claim forms and legal documents.','Generated structured summaries so claims handlers see what matters at a glance.','Planned and delivered the move from legacy PHP to Angular while keeping the live system compatible.','Built a dashboard designer for flexible data presentation.','Set up Docker-based CI/CD on AWS and secured the APIs with AWS Cognito and API Gateway.'],f:['AI document processing','Automated summaries','Legacy modernization','API security']},
+ 'VizaLogix reporting dashboards':{sl:'vizalogix',o:'Give equipment dealers using a US analytics and AR remote-support platform fast, reliable reporting on their operations.',b:['Designed the reporting data layer behind the dashboards.','Wrote and optimized SQL stored procedures for reporting performance.','Built dashboards that surface the key figures dealers track.'],f:['Reporting dashboards','SQL performance','Data layer design']},
+ 'Costwise':{sl:'costwise',o:'Create a cost management platform for a large healthcare group, with complex business logic and multiple finance modules, replacing Excel across more than 2,000 hospital beds.',b:['Built a responsive, enterprise-grade front end with React, Vite and Tailwind.','Used AG Grid to handle very large financial datasets smoothly.','Managed application state reliably with Redux.','Let finance teams upload and manage CSV data through simple screens.','Containerized the application with Docker for efficient deployment.','Added AI-assisted navigation and ask-the-data analysis.'],f:['Comprehensive financial management','Large-dataset handling','CSV data management','AI analysis']},
+ 'Source Campus':{sl:'source-campus',o:'Connect students and teachers from more than 100 universities in Germany and Switzerland, letting teachers post tutoring offers by subject and students book them easily.',b:['Designed the platform architecture and led development.','Built course listings and one-to-one session booking.','Integrated Zoom for video lessons inside the platform.','Used Google Maps for in-person meetups.','Integrated Stripe for secure payments.'],f:['Tutoring marketplace','In-platform video calls','Meetup maps','Payments']},
+ 'Zenial':{sl:'zenial',o:'Establish Zenial as a German social news, content-rating and discussion site where members post links, text, images and video for the community to vote on.',b:['Built content feeds where members submit posts and the community votes them up or down.','Built user-created boards ("communities") covering news, science, gaming, music, sport, cooking and more.','Built user management and community moderation tools.','Added chat for members.','Designed a scalable database and server architecture, working directly with the client.'],f:['Communities','Voting','Moderation','Chat']},
+ 'Disruptive Duck AI':{sl:'disruptive-duck-ai',o:'Create custom AI agents with advanced memory and multi-LLM integration, designed to support neurodivergent thinkers with a personal workspace that reduces overwhelm.',b:['Built custom AI agents with long-term memory.','Integrated multiple LLMs behind one experience.','Built protocol execution so users can run structured routines with clarity.','Designed a clear, scalable interface for the platform.'],f:['Custom AI agents','Multi-LLM integration','Protocol execution']},
+ 'BK Heights':{sl:'bk-heights',o:'Offer an e-book reader specializing in American history that extracts text from scanned images and recommends books based on what each reader has read.',b:['Implemented OCR to extract text from images of historical pages.','Applied machine learning to recommend books from reading history.','Added Elasticsearch for fast search across the library.','Used BigQuery for reading data analysis.'],f:['OCR','Recommendations','Search']},
+ 'QH Rent A Car':{sl:'qh-rent-a-car',o:'Help QH Rent A Car, founded in 2022, become a leading car rental service in Lisbon with modern booking and management.',b:['Built complete online car booking.','Integrated Stripe for secure payments.','Built the management side for the rental fleet.','Kept the customer journey simple and fast.'],f:['Booking system','Stripe payments','Fleet management']},
+ 'Ketone Communications':{sl:'ketone',o:'Give Ketone Communications a professional website that showcases their PR, branding and corporate communications work alongside their product catalogue.',b:['Designed and built a modern, responsive website.','Built a structured product catalogue.','Added an automatic PDF catalogue generator.','Optimized the site for performance and SEO.'],f:['Product catalogue','PDF generator','SEO']},
+ 'ReviewSpot':{sl:'reviewspot',o:'Build a platform for reviewing local businesses, services and professionals, so people make informed choices and businesses build trust through genuine customer feedback.',b:['Built business listings and discovery.','Built reviews and ratings.','Integrated AI chatbots for engagement.','Optimized the platform for performance and SEO.'],f:['Business listings','Reviews and ratings','AI chatbots']},
+ 'ShiaSpouse':{sl:'shiaspouse',o:'Create a secure, efficient and confidential matchmaking service for individuals and families, for a European community council.',b:['Built private, safe matchmaking with profile ratings.','Built events and video lectures for the community.','Kept the service affordable and available worldwide.','Designed the platform around confidentiality.'],f:['Matchmaking','Events','Video lectures']},
+ 'FoundersRadar':{sl:'foundersradar',o:'Make FoundersRadar a global repository of ongoing and upcoming startup deals, so investors can easily discover startups.',b:['Built infrastructure to compile and organize global startup deals.','Added social networking features connecting startups and investors.','Built a database and subscription model.'],f:['Deal database','Social networking','Subscriptions']},
+ 'My Pet Credentials':{sl:'my-pet-credentials',o:'Give vets, groomers, shelters and pet owners one place to manage pet health records, vaccinations, appointments and lost-and-found, with an online shop for pet products.',b:['Built the e-commerce module from scratch: product listings, shopping cart and checkout.','Integrated Stripe for secure payment processing.','Integrated the Signaturely API so documents can be signed digitally.','Built the backend in Laravel and MySQL.'],f:['E-commerce','Stripe payments','E-signatures']},
+ 'G-Tech':{sl:'g-tech',o:'Create a management system to run a chain of LPG plants across several cities in Pakistan.',b:['Built a system covering business transactions, employee activity and expenses.','Built dashboards and reporting for management.','Added role-based access for employees.','Laid the foundation for systems for the client\'s other businesses.'],f:['Business automation','Role-based access','Reporting']}
+};
+const TH={"ClaimTECH AI claims pipeline": "th-claimtech.jpg", "VizaLogix reporting dashboards": "th-vizalogix.jpg", "Costwise": "th-costwise.jpg", "Zenial": "th-zenial.jpg", "Disruptive Duck AI": "th-duck.jpg", "BK Heights": "th-bkheights.jpg", "QH Rent A Car": "th-qh.jpg", "Ketone Communications": "th-ketone.jpg", "ReviewSpot": "th-reviewspot.jpg", "ShiaSpouse": "th-shiaspouse.jpg", "FoundersRadar": "th-foundersradar.jpg", "G-Tech": "th-gtech.jpg", "My Pet Credentials": "th-mpc.jpg"};
+pj.forEach(p=>{if(TH[p.t])p.th=TH[p.t]});
+pj.forEach(p=>Object.assign(p,det[p.t]||{sl:p.t.toLowerCase().replace(/[^a-z0-9]+/g,'-')}));
+document.getElementById('pj').innerHTML=pj.map(p=>`<article class="pc${p.w?' wide':''}">${p.th?`<div class="art thb"><img src="${p.th}" alt="${esc(p.t)}" loading="lazy"></div>`:`<div class="art${p.imgs?' gal':p.img?' shot':''}">${p.imgs?p.imgs.map((x,n)=>`<img src="${x}" alt="${esc(p.t)} screen ${n+1}" class="${n?'':'on'}" loading="lazy">`).join('')+`<div class="dots">${p.imgs.map((x,n)=>`<button type="button" aria-label="Show screen ${n+1}" class="${n?'':'on'}"></button>`).join('')}</div>`:p.img?`<img src="${p.img}" alt="${esc(p.t)} screens" loading="lazy">`:art(p.a,p.w?190:150)}</div>`}<div class="in"><span class="k"><i data-lucide="${p.i}"></i> ${esc(p.k)}</span>${p.cap?`<small class="cap">${esc(p.cap)}</small>`:''}<h3><a class="tl2" href="#p-${p.sl}">${esc(p.t)}</a></h3><p>${esc(p.d)}</p><div class="stack">${pills(p.s)}</div><a class="more" href="#p-${p.sl}">View case study <i data-lucide="arrow-right"></i></a></div></article>`).join('');
+
+const tl=[
+ {d:'Oct 2022 – Present',c:'DimensionD',r:'Senior Full Stack Engineer, Solution Architect & AI',p:'Lead full-stack engineering, solution architecture and AI development for US-based clients.',
+  g:[{h:'ClaimTECH (Healthcare, USA)',b:['Built an AI document-processing pipeline for medical claims and legal documents.','Developed automated summaries to support claims handlers.','Planned the migration from legacy PHP to Angular.']},
+     {h:'Cloud architecture & security',b:['Designed deployment infrastructure using Docker, CI/CD and AWS ECS.','Implemented API security using AWS Cognito and API Gateway.']},
+     {h:'VizaLogix (USA)',b:['Designed reporting data layers and dashboards.','Optimized SQL stored procedures for reporting performance.']},
+     {h:'AI & 3D development',b:['Built a talking-avatar AI assistant using Gemini and Azure Speech SDK.','Developed interactive 3D environments using Three.js.']},
+     {h:'Technical leadership',b:['Lead sprint planning, stand-ups and retrospectives.','Mentor developers and collaborate with client and design teams.']}]},
+ {d:'Sept 2018 – Oct 2022',c:'Superlab',r:'Full Stack Developer',p:'Developed full-stack web applications and business platforms for international clients using Angular, React, Node.js, NestJS and Python.',
+  g:[{h:'Source Campus – Education marketplace',b:['Designed the platform architecture and led development.','Built features for online courses and one-to-one session bookings.','Integrated Zoom SDK, Google Maps and Stripe payments.']},
+     {h:'Zenial – Community platform (Germany)',b:['Developed content feeds, user management and community moderation.','Designed scalable database and server architecture while working directly with the client.']}],
+  t:['React','Angular','Node.js','NestJS','Python','MySQL','MS SQL','MongoDB','Tesseract OCR']},
+ {d:'Aug 2017 – Sept 2018',c:'Creadios',r:'Laravel Developer',p:'Developed an e-commerce module for My Pet Credentials, a pet-care platform serving veterinarians, pet salons, shelters and pet owners.',
+  g:[{h:'Key contributions',b:['Built product listings, shopping cart and checkout functionality from scratch.','Integrated Stripe for secure payment processing.','Integrated the Signaturely API for digital document signing.','Developed backend functionality using Laravel and MySQL.']}],
+  t:['Laravel','PHP','MySQL','Bootstrap','Stripe API','Signaturely API']}
+];
+document.getElementById('tl').innerHTML=tl.map(t=>`<div class="ti"><div class="d">${esc(t.d)}</div><div><h3><i data-lucide="briefcase" class="tic"></i> ${esc(t.c)}</h3><div class="r">${esc(t.r)}</div><p>${esc(t.p)}</p><div class="tg">${t.g.map(g=>`<div class="tb"><h4>${esc(g.h)}</h4><ul>${g.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>${t.t?`<div class="stack tt">${pills(t.t)}</div>`:''}</div></div>`).join('');
+
+try{lucide.createIcons()}catch(e){}
+const initGal=root=>root.querySelectorAll('.art.gal').forEach(g=>{const im=[...g.querySelectorAll('img')],dt=[...g.querySelectorAll('.dots button')];let c=0,t;const show=n=>{c=n;im.forEach((x,i)=>x.classList.toggle('on',i===n));dt.forEach((x,i)=>x.classList.toggle('on',i===n))};const go=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(()=>show((c+1)%im.length),4000)};dt.forEach((b,i)=>b.addEventListener('click',()=>{show(i);go()}));go()});
+initGal(document);
+/* case study pages */
+const dw=document.getElementById('dw'),dsec=document.getElementById('detail');
+const heroOf=q=>{const L=q.th?[q.th,...(q.imgs||(q.img?[q.img]:[]))]:null;const p=L?(L.length>1?{...q,imgs:L,img:null}:{...q,imgs:null,img:L[0]}):q;return p.imgs?`<div class="dhero"><div class="art gal">${p.imgs.map((x,n)=>`<img src="${x}" alt="${esc(p.t)} screen ${n+1}" class="${n?'':'on'}">`).join('')}<div class="dots">${p.imgs.map((x,n)=>`<button type="button" aria-label="Show screen ${n+1}" class="${n?'':'on'}"></button>`).join('')}</div></div></div>`:p.img?`<div class="dhero"><img src="${p.img}" alt="${esc(p.t)} screens"></div>`:`<div class="dhero dark">${art(p.a,220)}</div>`};
+const route=()=>{
+ const h=location.hash.slice(1),i=pj.findIndex(p=>'p-'+p.sl===h);
+ if(i<0){if(document.body.classList.contains('dm')){document.body.classList.remove('dm');dsec.hidden=true;const t=h&&document.getElementById(h);setTimeout(()=>(t||document.getElementById('projects')).scrollIntoView(),0)}return}
+ const p=pj[i],pr=pj[(i-1+pj.length)%pj.length],nx=pj[(i+1)%pj.length];
+ dw.innerHTML=`<a class="back" href="#projects"><i data-lucide="arrow-left"></i> All projects</a>
+ <div class="dk"><i data-lucide="${p.i}"></i> ${esc(p.k)}</div><h1>${esc(p.t)}</h1><p class="dsum">${esc(p.d)}</p>${heroOf(p)}${p.cap?`<p class="cap dcap">${esc(p.cap)}</p>`:''}
+ <div class="dgrid"><div>
+  <div class="dbox"><h2><i data-lucide="target"></i> The goal</h2><p>${esc(p.o||'')}</p></div>
+  <div class="dbox"><h2><i data-lucide="wrench"></i> What was built</h2><ul>${(p.b||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ </div><div>
+  <div class="dbox"><h2><i data-lucide="sparkles"></i> Key features</h2><div class="feat">${(p.f||[]).map(x=>`<div><i data-lucide="check-circle-2"></i>${esc(x)}</div>`).join('')}</div></div>
+  <div class="dbox"><h2><i data-lucide="layers"></i> Tech stack</h2><div class="stack">${pills(p.s)}</div></div>
+  <div class="dbox"><h2><i data-lucide="briefcase"></i> Need something similar?</h2><p style="margin-bottom:16px">I can build this kind of product for you.</p><a class="btn p" href="https://www.upwork.com/freelancers/~015e2fd911833869f3" rel="noopener"><i data-lucide="briefcase"></i> Hire me on Upwork</a></div>${p.u?`<a class="btn" href="${esc(p.u)}" rel="noopener"><i data-lucide="external-link"></i> Visit ${esc(p.ul)}</a>`:''}
+ </div></div>
+ <nav class="pn" aria-label="More projects"><a href="#p-${pr.sl}"><span>← Previous</span><b>${esc(pr.t)}</b></a><a href="#p-${nx.sl}"><span>Next →</span><b>${esc(nx.t)}</b></a></nav>`;
+ document.body.classList.add('dm');dsec.hidden=false;
+ try{lucide.createIcons()}catch(e){}
+ initGal(dw);
+ window.scrollTo(0,0);
+};
+addEventListener('hashchange',route);
+route();
+
+/* hover: spotlight on expertise cards, tilt on portrait */
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ document.querySelectorAll('.exc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+ const pt=document.getElementById('portrait');
+ pt.addEventListener('pointermove',e=>{const r=pt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;pt.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});
+ pt.addEventListener('pointerleave',()=>{pt.style.transform=''});
+}
+
+/* scroll reveal */
+if(document.documentElement.classList.contains('anim')){
+ const mark=(sel,cls,step)=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');if(cls)el.classList.add(cls);if(step)el.style.setProperty('--d',(i%4*step)+'s')});
+ mark('#home .wrap>div:first-child>*','',0);
+ document.querySelectorAll('#home .wrap>div:first-child>*').forEach((el,i)=>el.style.setProperty('--d',(i*.08)+'s'));
+ mark('#portrait','z',0);
+ mark('section h2','',0);
+ mark('.ab>div:first-child>p','l',.1);
+ mark('.stat','z',.1);
+ mark('.exc','',.12);
+ mark('.pc','',.12);
+ mark('.ti','l',.1);
+ mark('.hl','l',0);
+ mark('.hr','r',0);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('on');io.unobserve(t);setTimeout(()=>t.classList.remove('rv','on','l','r','z'),1400)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+ /* count-up stats */
+ const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);const b=e.target,m=b.textContent.match(/(\d+)(.*)/);if(!m)return;const n=+m[1],suf=m[2],t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-(1-k)**3))+suf;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.5});
+ document.querySelectorAll('.stat b').forEach(b=>nio.observe(b));
+}
+}
+</script>
+</body>
+</html>
